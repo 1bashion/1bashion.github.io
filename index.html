@@ -49,5 +49,19 @@ h1{font-size:28px}
 <a href="mailto:bkalyesubula@gmail.com">Email Me</a>
 </div>
 <p>Built with ❤️ on GitHub Pages</p>
+  <script>
+const photos = [
+"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200",
+"https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200",
+"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
+"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200",
+"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200"
+];
+const randomPhoto = photos[Math.floor(Math.random() * photos.length)];
+document.body.style.backgroundImage = "url('" + randomPhoto + "')";
+document.body.style.backgroundSize = "cover";
+document.body.style.backgroundPosition = "center";
+document.body.style.backgroundAttachment = "fixed";
+  </script>
 </body>
 </html>
