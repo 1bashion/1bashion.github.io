@@ -11,9 +11,14 @@ header{background:#111;color:#fff;padding:15px 20px;display:flex;justify-content
 header b{font-size:18px} header b span{color:#d4af37}
 nav a{color:#fff;text-decoration:none;margin-left:12px;font-size:13px}
 .btn{background:#d4af37;color:#000;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block}
-.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200');background-size:cover;background-position:center;color:#fff;text-align:center;padding:80px 20px}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:80px 20px}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;animation:zoom 12s infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.15)}}
+.hero-dark{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.55);z-index:1}
+.hero-content{position:relative;z-index:2}
 .hero h1{font-size:42px;line-height:1.1} .hero h1 span{color:#d4af37}
 .hero p{margin:15px 0 25px;font-size:18px}
+.hero img.me{width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid #d4af37;margin-bottom:15px}
 .section{padding:40px 20px;max-width:1100px;margin:auto}
 .section h2{text-align:center;font-size:30px;margin-bottom:8px}
 .section p.sub{text-align:center;color:#666;margin-bottom:30px}
@@ -27,8 +32,7 @@ nav a{color:#fff;text-decoration:none;margin-left:12px;font-size:13px}
 .about{background:#111;color:#fff;border-radius:20px;padding:30px;text-align:center}
 .about h2{color:#d4af37} .about p{line-height:1.7;margin:15px 0}
 .shop{background:#6a0dad;color:#fff;border-radius:20px;padding:30px;text-align:center}
-.shop h2{color:#fff} .shop p{margin:12px 0}
-.shop .btn{background:#fff;color:#6a0dad}
+.shop p{margin:12px 0} .shop .btn{background:#fff;color:#6a0dad}
 footer{background:#000;color:#fff;text-align:center;padding:30px 20px}
 footer a{color:#d4af37;text-decoration:none}
 </style>
@@ -38,30 +42,28 @@ footer a{color:#d4af37;text-decoration:none}
 <header><b>BASHION <span>- KING SHION</span></b><nav><a href="#about">About</a><a href="#work">My Work</a><a href="#shop">Shop</a></nav></header>
 
 <div class="hero">
+<img class="hero-bg" src="me.jpg">
+<div class="hero-dark"></div>
+<div class="hero-content">
+<img class="me" src="me.jpg">
 <h1>BASHION<br><span>KING SHION</span></h1>
 <p>Kampala Plugs • Business • Spiritual • Creator<br>From Nsangi, Kampala to the World</p>
 <a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20found%20your%20website">💬 Chat on WhatsApp</a><br><br>
 <a href="https://youtube.com/@1bashion" style="color:#fff">▶️ Watch on YouTube @1bashion</a>
+</div>
 </div>
 
 <div class="section" id="work">
 <h2>My World</h2>
 <p class="sub">Business • Faith • Content</p>
 <div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800"><div class="card-body"><span class="tag">👑 ABOUT ME</span><h3>Who Is King Shion?</h3><p>From Kampala, Uganda. Building business, faith, and content from my phone. No excuses — just work, vision and God.</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20tell%20me%20about%20yourself">Meet Me →</a></div></div>
+<div class="card"><img src="me.jpg"><div class="card-body"><span class="tag">👑 ABOUT ME</span><h3>Who Is King Shion?</h3><p>From Kampala, Uganda. Building business, faith, and content from my phone. No excuses — just work, vision and God.</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20tell%20me%20about%20yourself">Meet Me →</a></div></div>
 <div class="card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"><div class="card-body"><span class="tag">💼 MY WORK</span><h3>Business & Plugs</h3><p>I help people in Kampala connect, build websites, promote business and grow online. Real plugs, real people, real results.</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20want%20to%20work%20with%20you">Work With Me →</a></div></div>
 <div class="card"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800"><div class="card-body"><span class="tag">🎥 VIDEOS</span><h3>Watch My Journey</h3><p>Daily life in Kampala, building from zero, trading, business and faith. Subscribe and grow with me.</p><a class="btn" href="https://youtube.com/@1bashion">Watch Now →</a></div></div>
 </div>
 </div>
 
-<div class="section" id="shop">
-<div class="shop">
-<h2>SHOP FOR HER - DARLING BRAIDS</h2>
-<p>💜 ABUJA • PAMOJA • BUNDLES</p>
-<p>Abuja Pamoja Bundles — Quality Hair, Best Price in Kampala</p>
-<a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20want%20to%20buy%20Abuja%20Pamoja%20Hair">🛍️ Tap To Order Hair On WhatsApp</a>
-</div>
-</div>
+<div class="section" id="shop"><div class="shop"><h2>SHOP FOR HER - DARLING BRAIDS</h2><p>💜 ABUJA • PAMOJA • BUNDLES</p><p>Abuja Pamoja Bundles — Quality Hair, Best Price in Kampala</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20want%20to%20buy%20Abuja%20Pamoja%20Hair">🛍️ Tap To Order Hair On WhatsApp</a></div></div>
 
 <div class="section" id="about"><div class="about"><h2>About King Shion</h2><p>I am Kalyesubula Bashir Trevor — Bashion, King Shion. From Nsangi, Kampala District, Uganda.</p><p>My mission: Show the world that a young man from Uganda can build a brand, a business and a future — with a phone, faith, and hard work.</p><a class="btn" href="https://wa.me/256762060658">💬 Message Me</a></div></div>
 
