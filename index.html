@@ -84,4 +84,27 @@ footer a{color:#d4af37;text-decoration:none}
 <div class="shopbox"><h2>SHOP FOR HER 💜</h2><p>DARLING BRAIDS - From Seeta</p><p>📍 Seeta • 🚚 Delivery Available</p></div>
 <div class="cartbox">
 <h2 style="text-align:left">🛒 Your Cart (<span id="cartCount">0</span>)</h2>
-<div id
+<div id="cartItems"><p>Cart is empty. Add Pamoja, Abuja or Zinza below!</p></div>
+<p id="cartTotal" style="font-size:22px;font-weight:bold;margin:15px 0">Total: 0</p>
+<a id="checkoutBtn" class="btn" style="width:100%;text-align:center" href="https://wa.me/256762060658">✅ Checkout on WhatsApp</a>
+</div>
+<div class="cards">
+<div class="card"><img src="me.jpg"><div class="card-body"><h3>PAMOJA</h3><div class="price">2,500</div><p>Soft, long-lasting Pamoja braids. Perfect everyday look.</p><button class="btn-cart" onclick="addToCart('PAMOJA',2500)">🛒 Add to Cart</button></div></div>
+<div class="card"><img src="me.jpg"><div class="card-body"><h3>ABUJA</h3><div class="price">3,000</div><p>Classic Abuja braids. Neat, beautiful, easy to style.</p><button class="btn-cart" onclick="addToCart('ABUJA',3000)">🛒 Add to Cart</button></div></div>
+<div class="card"><img src="me.jpg"><div class="card-body"><h3>ZINZA</h3><div class="price">9,000</div><p>Premium Zinza. Full, thick, luxury look.</p><button class="btn-cart" onclick="addToCart('ZINZA',9000)">🛒 Add to Cart</button></div></div>
+</div><br>
+<div style="text-align:center;background:#fff;border-radius:20px;padding:20px"><h2>🚚 Delivery From Seeta</h2><p style="margin:10px 0">I am in Seeta and I can deliver! Send location on WhatsApp.</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20want%20delivery%20from%20Seeta">Ask Delivery Price →</a></div>
+</div>
+</div>
+<footer><b>BASHION - KING SHION 👑</b><br><br>Seeta, Uganda • WhatsApp: +256 762 060 658<br>Email: bkalyesubula@gmail.com<br><br><a href="https://youtube.com/@1bashion">YouTube @1bashion</a><br><br>© 2026 Bashion - King Shion</footer>
+<script>
+let cart=[];
+function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';window.scrollTo(0,0);}
+function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';window.scrollTo(0,0);}
+function addToCart(name,price){let f=cart.find(i=>i.name===name);if(f){f.qty++}else{cart.push({name,price,qty:1})}updateCart();alert(name+' added!');}
+function updateCart(){let count=0,total=0,html='';cart.forEach((item,idx)=>{count+=item.qty;total+=item.price*item.qty;html+=`<div class="cart-item"><span>${item.name} x ${item.qty} = ${item.price*item.qty}</span><span><button class="qty-btn" onclick="changeQty(${idx},-1)">-</button> <button class="qty-btn" onclick="changeQty(${idx},1)">+</button> <button class="qty-btn" style="background:red" onclick="removeItem(${idx})">x</button></span></div>`});if(cart.length===0)html='<p>Cart is empty.</p>';document.getElementById('cartCount').innerText=count;document.getElementById('cartItems').innerHTML=html;document.getElementById('cartTotal').innerText='Total: '+total;let msg='Hi King Shion, I want to order:%0A';cart.forEach(i=>{msg+=`- ${i.name} x ${i.qty} = ${i.price*i.qty}%0A`});msg+=`Total: ${total}`;document.getElementById('checkoutBtn').href='https://wa.me/256762060658?text='+msg;}
+function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);updateCart();}
+function removeItem(idx){cart.splice(idx,1);updateCart();}
+</script>
+</body>
+</html>
