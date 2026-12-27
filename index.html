@@ -6,26 +6,25 @@
 <title>BASHION - KING SHION</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f7f5f0;color:#222}
-header{background:#111;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+body{background:url('me.jpg') center top / cover fixed;background-color:#111;color:#222}
+header{background:rgba(0,0,0,.85);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 header b{font-size:16px} header b span{color:#d4af37}
 .btn{background:#d4af37;color:#000;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;border:none;cursor:pointer}
 .btn2{background:#111;color:#fff;padding:12px 20px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block;border:none;cursor:pointer}
 .btn-cart{background:#6a0dad;color:#fff;padding:11px 18px;border-radius:25px;border:none;font-weight:bold;cursor:pointer;margin-top:8px;width:100%}
-.hero{position:relative;color:#fff;text-align:center;padding:70px 20px;overflow:hidden}
-.hero-bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.hero-dark{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6)}
+.hero{position:relative;color:#fff;text-align:center;padding:100px 20px 80px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.hero-dark{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.35)}
 .hero-content{position:relative;z-index:2}
-.hero img.me{width:130px;height:130px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #d4af37;margin-bottom:15px}
-.hero h1{font-size:42px;line-height:1.1} .hero h1 span{color:#d4af37}
-.hero p{margin:15px 0 25px;font-size:18px}
+.hero img.me{width:150px;height:150px;object-fit:cover;object-position:top;border-radius:50%;border:4px solid #d4af37;margin-bottom:15px}
+.hero h1{font-size:46px;line-height:1.1} .hero h1 span{color:#d4af37}
+.hero p{margin:15px 0 25px;font-size:18px;text-shadow:0 2px 10px #000}
 .section{padding:35px 20px;max-width:1100px;margin:auto}
-.section h2{text-align:center;font-size:30px;margin-bottom:8px}
-.section p.sub{text-align:center;color:#666;margin-bottom:25px}
+.section h2{text-align:center;font-size:30px;margin-bottom:8px;color:#fff;text-shadow:0 2px 8px #000}
+.section p.sub{text-align:center;color:#fff;margin-bottom:25px;text-shadow:0 2px 8px #000}
 .cards{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:700px){.cards{grid-template-columns:1fr 1fr 1fr}}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.1);text-align:center;padding-bottom:20px}
-.card img{width:100%;height:220px;object-fit:cover}
+.card{background:rgba(255,255,255,.95);border-radius:15px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.3);text-align:center;padding-bottom:20px}
+.card img{width:100%;height:220px;object-fit:cover;object-position:top}
 .card-body{padding:15px} .card-body h3{font-size:22px;margin:8px 0}
 .card-body p{color:#555;line-height:1.5;font-size:15px;margin-bottom:15px}
 .price{font-size:26px;font-weight:bold;color:#6a0dad;margin:10px 0}
@@ -33,10 +32,11 @@ header b{font-size:16px} header b span{color:#d4af37}
 .cartbox{background:#fff;border:3px solid #d4af37;border-radius:20px;padding:20px;margin:20px 0;text-align:left}
 .cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 .qty-btn{background:#111;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-weight:bold;cursor:pointer}
-.contactbox{background:#111;color:#fff;border-radius:20px;padding:30px;text-align:center}
+.contactbox{background:rgba(0,0,0,.85);color:#fff;border-radius:20px;padding:30px;text-align:center}
 footer{background:#000;color:#fff;text-align:center;padding:30px 20px}
 footer a{color:#d4af37;text-decoration:none}
 #shopView{display:none}
+#shopView .section h2{color:#222;text-shadow:none}
 </style>
 </head>
 <body>
@@ -44,65 +44,25 @@ footer a{color:#d4af37;text-decoration:none}
 
 <div id="homeView">
 <div class="hero">
-<img class="hero-bg" src="me.jpg"><div class="hero-dark"></div>
+<div class="hero-dark"></div>
 <div class="hero-content">
 <img class="me" src="me.jpg">
 <h1>BASHION<br><span>KING SHION</span></h1>
 <p>Kampala Plugs • Business • Spiritual • Creator<br>From Seeta to the World</p>
 <button class="btn" onclick="showShop()" style="font-size:18px;padding:15px 30px">🛍️ SHOP FOR HER 💜</button><br><br>
 <p style="font-size:14px">Tap to see Pamoja • Abuja • Zinza</p><br>
-<a class="btn2" href="https://wa.me/256762060658?text=Hi%20King%20Shion">💬 Chat on WhatsApp</a><br><br>
+<a class="btn2" href="https://wa.me/256778986400?text=Hi%20King%20Shion">💬 Chat on WhatsApp</a><br><br>
 <a href="https://youtube.com/@1bashion" style="color:#fff">▶️ YouTube @1bashion</a>
 </div>
 </div>
 <div class="section"><h2>My World</h2><p class="sub">Business • Faith • Content</p>
 <div class="cards">
 <div class="card"><img src="me.jpg"><div class="card-body"><h3>Who Is King Shion?</h3><p>From Seeta, Uganda. Building business, faith, and content from my phone.</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"><div class="card-body"><h3>Business & Plugs</h3><p>I help people connect, build websites, promote business and grow online.</p></div></div>
+<div class="card"><img src="me.jpg"><div class="card-body"><h3>Business & Plugs</h3><p>I help people connect, build websites, promote business and grow online.</p></div></div>
 <div class="card"><img src="me.jpg"><div class="card-body"><h3>Watch My Journey</h3><p>Daily life, building from zero, trading, business and faith.</p><a class="btn" href="https://youtube.com/@1bashion">▶️ Watch on YouTube</a></div></div>
 </div></div>
 
 <div class="section">
 <div class="contactbox">
 <h2 style="color:#d4af37">About King Shion</h2>
-<p style="margin:15px 0;line-height:1.7">I am Kalyesubula Bashir Trevor — Bashion, King Shion. From Seeta, Uganda.<br>My mission: Show the world that a young man from Uganda can build a brand, a business and a future — with a phone, faith, and hard work.</p>
-<h2 style="color:#d4af37;margin-top:20px">📞 CONTACT ME</h2>
-<p style="margin:10px 0">📍 Seeta, Uganda<br>📱 WhatsApp: +256 762 060 658<br>📧 Email: bkalyesubula@gmail.com<br>▶️ YouTube: @1bashion</p><br>
-<a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20saw%20your%20website">💬 Message Me on WhatsApp</a><br><br>
-<a class="btn2" href="mailto:bkalyesubula@gmail.com">📧 Email Me</a><br><br>
-<a class="btn2" href="https://youtube.com/@1bashion">▶️ Subscribe on YouTube</a>
-</div>
-</div>
-</div>
-
-<div id="shopView">
-<div class="section">
-<button class="btn2" onclick="showHome()">← Back to Home</button><br><br>
-<div class="shopbox"><h2>SHOP FOR HER 💜</h2><p>DARLING BRAIDS - From Seeta</p><p>📍 Seeta • 🚚 Delivery Available</p></div>
-<div class="cartbox">
-<h2 style="text-align:left">🛒 Your Cart (<span id="cartCount">0</span>)</h2>
-<div id="cartItems"><p>Cart is empty. Add Pamoja, Abuja or Zinza below!</p></div>
-<p id="cartTotal" style="font-size:22px;font-weight:bold;margin:15px 0">Total: 0</p>
-<a id="checkoutBtn" class="btn" style="width:100%;text-align:center" href="https://wa.me/256762060658">✅ Checkout on WhatsApp</a>
-</div>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800"><div class="card-body"><h3>PAMOJA</h3><div class="price">2,500</div><p>Soft, long-lasting Pamoja braids. Perfect everyday look.</p><button class="btn-cart" onclick="addToCart('PAMOJA',2500)">🛒 Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800"><div class="card-body"><h3>ABUJA</h3><div class="price">3,000</div><p>Classic Abuja braids. Neat, beautiful, easy to style.</p><button class="btn-cart" onclick="addToCart('ABUJA',3000)">🛒 Add to Cart</button></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800"><div class="card-body"><h3>ZINZA</h3><div class="price">9,000</div><p>Premium Zinza. Full, thick, luxury look.</p><button class="btn-cart" onclick="addToCart('ZINZA',9000)">🛒 Add to Cart</button></div></div>
-</div><br>
-<div style="text-align:center;background:#fff;border-radius:20px;padding:20px"><h2>🚚 Delivery From Seeta</h2><p style="margin:10px 0">I am in Seeta and I can deliver! Send location on WhatsApp.</p><a class="btn" href="https://wa.me/256762060658?text=Hi%20King%20Shion%2C%20I%20want%20delivery%20from%20Seeta">Ask Delivery Price →</a></div>
-</div>
-</div>
-
-<footer><b>BASHION - KING SHION 👑</b><br><br>Seeta, Uganda • WhatsApp: +256 762 060 658<br>Email: bkalyesubula@gmail.com<br><br><a href="https://youtube.com/@1bashion">YouTube @1bashion</a><br><br>© 2026 Bashion - King Shion</footer>
-<script>
-let cart=[];
-function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';window.scrollTo(0,0);}
-function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';window.scrollTo(0,0);}
-function addToCart(name,price){let f=cart.find(i=>i.name===name);if(f){f.qty++}else{cart.push({name,price,qty:1})}updateCart();alert(name+' added! 🛒');}
-function updateCart(){let count=0,total=0,html='';cart.forEach((item,idx)=>{count+=item.qty;total+=item.price*item.qty;html+=`<div class="cart-item"><span>${item.name} x ${item.qty} = ${item.price*item.qty}</span><span><button class="qty-btn" onclick="changeQty(${idx},-1)">-</button> <button class="qty-btn" onclick="changeQty(${idx},1)">+</button> <button class="qty-btn" style="background:red" onclick="removeItem(${idx})">x</button></span></div>`});if(cart.length===0)html='<p>Cart is empty. Add Pamoja, Abuja or Zinza below!</p>';document.getElementById('cartCount').innerText=count;document.getElementById('cartItems').innerHTML=html;document.getElementById('cartTotal').innerText='Total: '+total;let msg='Hi King Shion, I want to order:%0A';cart.forEach(i=>{msg+=`- ${i.name} x ${i.qty} = ${i.price*i.qty}%0A`});msg+=`Total: ${total}%0AFrom Seeta, please deliver`;document.getElementById('checkoutBtn').href='https://wa.me/256762060658?text='+msg;}
-function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);updateCart();}
-function removeItem(idx){cart.splice(idx,1);updateCart();}
-</script>
-</body>
-</html>
+<p style="margin:15px 0;line-height:1.7">I am Kalyesubula
