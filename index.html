@@ -1,9 +1,171 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BASHION</title>
-<style>body{margin:0;font-family:Arial;background:#f8e8ff;text-align:center}.hero{padding:60px 15px;background:#8b2fc9;color:white}.hero h1{font-size:50px;margin:0}.btn{display:inline-block;background:gold;color:black;padding:16px 32px;border-radius:30px;font-weight:bold;font-size:19px;text-decoration:none;margin-top:20px}</style></head>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASHION - KING SHION 👑</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#0a0a0a;color:white}
+header{text-align:center;padding:18px 12px 0;background:#0a0a0a}
+header h1{margin:0;font-size:28px;letter-spacing:1px}
+header h1 span{color:gold}
+header p{color:gold;font-size:11px;letter-spacing:3px;margin:4px 0 12px}
+.nav-pill{background:white;border-radius:30px;display:flex;overflow:hidden;max-width:360px;margin:0 auto}
+.nav-pill button{flex:1;padding:12px;border:none;font-weight:bold;font-size:15px;cursor:pointer}
+.nav-pill .home{background:white;color:black}
+.nav-pill .shop{background:linear-gradient(#e8b64c,#c08a1a);color:black}
+.hero{
+background:linear-gradient(rgba(0,0,0,0.25),rgba(0,0,0,0.55)), url('bg.jpg');
+background-size:cover;background-position:center;
+text-align:center;padding:45px 15px 25px;
+}
+.hero .welcome{font-family:Georgia,serif;font-style:italic;font-size:42px;margin:0}
+.hero h2{font-size:62px;margin:0;line-height:1;letter-spacing:1px}
+.hero h2 span{color:gold}
+.hero .goldline{width:200px;height:4px;background:gold;margin:10px auto;border-radius:5px}
+.hero p{font-size:16px;line-height:1.4}
+.shopbtn{background:#8b2fc9;color:white;border:none;padding:14px 30px;border-radius:30px;font-weight:bold;font-size:18px;box-shadow:0 0 20px #8b2fc9;cursor:pointer}
+.icons{display:flex;justify-content:space-around;margin-top:22px;font-size:12px}
+.icons div{flex:1;text-align:center}
+.icons .emoji{font-size:22px;color:gold}
+.about{margin:20px 12px;background:rgba(0,0,0,0.75);border:1px solid gold;border-radius:18px;padding:22px 15px;text-align:center}
+.about h2{font-size:34px;margin:5px 0}
+.about a{color:gold;text-decoration:none;font-weight:bold}
+.section{padding:15px;max-width:800px;margin:auto}
+.shopbox{background:white;color:black;border-radius:16px;padding:15px}
+.cartbox{background:#fff0f5;border:2px dashed #8b2fc9;border-radius:14px;padding:12px;margin-bottom:15px;text-align:center}
+#checkoutBtn{background:#25D366;color:white;padding:10px 18px;border-radius:25px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:8px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat-card{background:white;color:black;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px #00000020;text-align:center;cursor:pointer}
+.cat-card img{width:100%;height:170px;object-fit:cover}
+.cat-card h3{margin:8px 0 2px}
+.cat-card p{color:#666;font-size:13px;margin:0 0 10px}
+.cat-card span{background:#8b2fc9;color:white;padding:6px 14px;border-radius:20px;display:inline-block;margin-bottom:12px;font-weight:bold;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;color:black;border-radius:16px;padding:10px;text-align:center;box-shadow:0 3px 10px #00000020;cursor:pointer}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.card p{font-size:13px;color:#666;margin:4px 0}
+.card button{background:#8b2fc9;color:white;border:none;padding:9px;width:100%;border-radius:20px;margin-top:6px;font-weight:bold}
+.backBtn{background:#eee;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-bottom:12px}
+#popup{display:none;position:fixed;inset:0;background:#000000aa;z-index:999;align-items:center;justify-content:center;padding:15px}
+#popupBox{background:white;color:black;width:100%;max-width:400px;border-radius:18px;padding:16px;text-align:center}
+#popupBox img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+#popupBox button{width:100%;padding:12px;border:none;border-radius:25px;font-weight:bold;margin-top:8px}
+.btn-order{background:#25D366;color:white}.btn-cart{background:#8b2fc9;color:white}.btn-close{background:#eee}
+footer{background:#000;color:white;text-align:center;padding:18px}
+footer a{color:#25D366;font-weight:bold;text-decoration:none}
+</style>
+</head>
 <body>
-<div class="hero"><h1>BASHION 👑</h1><p>Beauty • Bags • Hair • Earrings</p><p>Your Beauty Plug in Kampala 💖</p>
-<a class="btn" href="shop.html">SHOP FOR HER -></a>
+
+<header>
+<div style="font-size:38px">👑</div>
+<h1>BASHION<br><span>KING SHION</span></h1>
+<p>LUXURY HAIR • NSANGI</p>
+<div class="nav-pill">
+<button class="home" onclick="showHome()">Home</button>
+<button class="shop" onclick="showShop()">Shop For Her →</button>
 </div>
-<p style="padding:20px">Best prices! Bags from 40,000 UGX<br>WhatsApp: +256 762060658</p>
-</body></html>
+</header>
+
+<div id="homeView">
+<div class="hero">
+<p class="welcome">Welcome to</p>
+<h2>BASHION</h2>
+<div class="goldline"></div>
+<p>Best prices in Nsangi!<br>Tap Shop For Her.</p>
+<button class="shopbtn" onclick="showShop()">SHOP FOR HER →</button>
+<div class="icons">
+<div><div class="emoji">💎</div>100%<br>Quality Hair</div>
+<div><div class="emoji">🚚</div>Fast<br>Delivery in Nsangi</div>
+<div><div class="emoji">🛡️</div>Trusted<br>Real Bundles</div>
+</div>
+</div>
+
+<div class="about">
+<div style="font-size:30px">👑</div>
+<h2>About Me</h2>
+<p style="color:#ddd;line-height:1.6">I'm the King of luxury hair in Nsangi. I bring you the best quality bundles, wigs & closures at prices you'll love — made for every queen.</p>
+<a href="#" onclick="showShop()">Discover more →</a>
+</div>
+
+<div style="text-align:center;padding:10px 15px 25px">
+<h3>📞 Contact Me</h3>
+<p>WhatsApp: 0762060658<br>Nsangi, Kampala</p>
+<a href="https://wa.me/256762060658?text=Hello%20BASHION!%20I%20want%20to%20order" style="background:#25D366;color:white;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold;display:inline-block">Chat on WhatsApp 💬</a>
+</div>
+</div>
+
+<div id="shopView" style="display:none"><div class="section">
+<button onclick="showHome()" style="margin-bottom:10px;padding:8px 16px;border-radius:20px;border:none">← Back to Home</button>
+<div class="shopbox"><h2 style="text-align:center">SHOP FOR HER 💖</h2>
+<div class="cartbox"><h2>🛒 Your Cart</h2><div id="cartItems"><p>Your cart is empty</p></div><p><b>Total: <span id="cartTotal">0</span> UGX</b></p><a id="checkoutBtn" href="#" onclick="checkoutNew()">Checkout on WhatsApp</a></div>
+
+<div id="catPage">
+<p style="text-align:center;color:#666">Tap a category to go inside 👇</p>
+<div class="cat-grid">
+<div class="cat-card" onclick="openCat('hair')"><img src="pamoja.jpg"><h3>💇‍♀️ HAIR</h3><p>Abuja, Pamoja, Zinza, Bundles</p><span>View Products →</span></div>
+<div class="cat-card" onclick="openCat('earrings')"><img src="earring2.jpg"><h3>✨ EARRINGS</h3><p>Gold, Flower, Hoops</p><span>View Products →</span></div>
+<div class="cat-card" onclick="openCat('shoes')"><img src="shoes1.jpg"><h3>👠 SHOES</h3><p>Size 37 - 42</p><span>View Products →</span></div>
+<div class="cat-card" onclick="openCat('bags')"><img src="under1.jpg"><h3>👜 BAGS</h3><p>Hand Bag, Back Pack</p><span>View Products →</span></div>
+<div class="cat-card" onclick="openCat('underwear')"><img src="under2.jpg"><h3>👙 UNDERWEAR</h3><p>Soft Cotton, Set of 3</p><span>View Products →</span></div>
+<div class="cat-card" onclick="openCat('all')"><img src="earring5.jpg"><h3>🔥 ALL PRODUCTS</h3><p>See everything</p><span>View All →</span></div>
+</div>
+</div>
+
+<div id="cat-hair" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">💇‍♀️ HAIR</h3><div class="grid">
+<div class="card" onclick="openPop('Abuja Hair','15000','pamoja.jpg','Abuja Hair - Long, soft, easy to braid. Lasts 3 weeks. Very full look.')"><img src="pamoja.jpg"><b>Abuja Hair</b><p>Long, soft, lasts 3 weeks</p>15,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Pamoja','2500','pamoja.jpg','Pamoja - Small pack, perfect for kids and simple styles.')"><img src="pamoja.jpg"><b>Pamoja</b><p>Small pack, for kids</p>2,500 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Zinza','9000','pamoja.jpg','Zinza - Thick, full look. Best for braids.')"><img src="pamoja.jpg"><b>Zinza</b><p>Thick, full look</p>9,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Hair Bundles','45000','pamoja.jpg','Human Hair Bundles - 3 bundles make full head. Soft, can be washed.')"><img src="pamoja.jpg"><b>Hair Bundles</b><p>100% human hair</p>45,000 UGX<br><button>Add to Cart</button></div>
+</div></div>
+
+<div id="cat-earrings" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">✨ EARRINGS</h3><div class="grid">
+<div class="card" onclick="openPop('Gold Earrings','5000','earring2.jpg','Gold Earrings - Does not fade. Light on ears.')"><img src="earring2.jpg"><b>Gold Earrings</b><p>Does not fade</p>5,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Red Flower Earrings','5000','earring5.jpg','Red Flower Earrings - Very pretty for parties and church.')"><img src="earring5.jpg"><b>Red Flower</b><p>For parties & church</p>5,000 UGX<br><button>Add to Cart</button></div>
+</div></div>
+
+<div id="cat-shoes" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">👠 SHOES</h3><div class="grid">
+<div class="card" onclick="openPop('Ladies Shoes 1','10000','shoes1.jpg','Ladies Shoes - Comfortable, size 37-42.')"><img src="shoes1.jpg"><b>Shoes 1</b><p>Size 37-42</p>10,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Ladies Shoes 2','12000','shoes2.jpg','Ladies Shoes - Stylish, soft inside.')"><img src="shoes2.jpg"><b>Shoes 2</b><p>Stylish, soft</p>12,000 UGX<br><button>Add to Cart</button></div>
+</div></div>
+
+<div id="cat-bags" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">👜 BAGS</h3><div class="grid">
+<div class="card" onclick="openPop('Hand Bag','25000','under1.jpg','Hand Bag - Big space for phone, money and makeup.')"><img src="under1.jpg"><b>Hand Bag</b><p>Big space</p>25,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Back Pack','30000','under2.jpg','Back Pack - Strong for school and travel.')"><img src="under2.jpg"><b>Back Pack</b><p>For school & travel</p>30,000 UGX<br><button>Add to Cart</button></div>
+</div></div>
+
+<div id="cat-underwear" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">👙 UNDERWEAR</h3><div class="grid">
+<div class="card" onclick="openPop('Underwear','7000','under1.jpg','Underwear - Soft cotton, comfortable. Size M, L, XL.')"><img src="under1.jpg"><b>Underwear</b><p>Soft cotton</p>7,000 UGX<br><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Underwear Set of 3','20000','under2.jpg','Underwear Set - Set of 3, different colours.')"><img src="under2.jpg"><b>Set of 3</b><p>3 colours</p>20,000 UGX<br><button>Add to Cart</button></div>
+</div></div>
+
+<div id="cat-all" style="display:none"><button class="backBtn" onclick="backToCats()">← Back to Categories</button><h3 style="text-align:center">🔥 ALL PRODUCTS</h3><div class="grid">
+<div class="card" onclick="openPop('Abuja Hair','15000','pamoja.jpg','Abuja Hair - Long, soft.')"><img src="pamoja.jpg"><b>Abuja Hair</b><p>15,000 UGX</p><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Gold Earrings','5000','earring2.jpg','Gold Earrings - Does not fade.')"><img src="earring2.jpg"><b>Gold Earrings</b><p>5,000 UGX</p><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Ladies Shoes 1','10000','shoes1.jpg','Ladies Shoes - Comfortable.')"><img src="shoes1.jpg"><b>Shoes 1</b><p>10,000 UGX</p><button>Add to Cart</button></div>
+<div class="card" onclick="openPop('Underwear','7000','under1.jpg','Underwear - Soft cotton.')"><img src="under1.jpg"><b>Underwear</b><p>7,000 UGX</p><button>Add to Cart</button></div>
+</div></div>
+
+</div></div></div>
+
+<div id="popup" onclick="if(event.target==this)closePop()"><div id="popupBox"><img id="popImg"><h3 id="popName"></h3><p id="popDesc" style="color:#555"></p><h3 id="popPrice" style="color:#8b2fc9"></h3><button class="btn-order" onclick="orderNow()">Order Now on WhatsApp</button><button class="btn-cart" onclick="addFromPop()">Add to Cart</button><button class="btn-close" onclick="closePop()">Close</button></div></div>
+
+<footer><b>BASHION - KING SHION 👑</b><br>Nsangi, Kampala • WhatsApp 0762060658</footer>
+
+<script>
+window.myCart=[];
+let currentItem={};
+function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';backToCats();}
+function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';}
+function openCat(name){document.getElementById('catPage').style.display='none';['hair','earrings','shoes','bags','underwear','all'].forEach(id=>{document.getElementById('cat-'+id).style.display='none'});document.getElementById('cat-'+name).style.display='block';window.scrollTo(0,0);}
+function backToCats(){['hair','earrings','shoes','bags','underwear','all'].forEach(id=>{document.getElementById('cat-'+id).style.display='none'});document.getElementById('catPage').style.display='block';}
+function openPop(name,price,img,desc){currentItem={name:name,price:price};document.getElementById('popName').innerText=name;document.getElementById('popPrice').innerText=price+' UGX';document.getElementById('popDesc').innerText=desc;document.getElementById('popImg').src=img;document.getElementById('popup').style.display='flex';}
+function closePop(){document.getElementById('popup').style.display='none';}
+function addFromPop(){window.myCart.push(currentItem);updateCartBox();closePop();alert(currentItem.name+' added!');}
+function updateCartBox(){let items=document.getElementById('cartItems');let total=0;if(window.myCart.length==0){items.innerHTML='<p>Your cart is empty</p>';}else{items.innerHTML=window.myCart.map((c,i)=>(i+1)+'. '+c.name+' - '+c.price+' UGX<br>').join('');window.myCart.forEach(c=>total+=parseInt(c.price));}document.getElementById('cartTotal').innerText=total;}
+function orderNow(){window.open('https://wa.me/256762060658?text='+encodeURIComponent('Hello BASHION! I want: '+currentItem.name+' - '+currentItem.price+' UGX'));}
+function checkoutNew(){if(window.myCart.length==0){alert('Cart is empty!');return;}let text='Hello BASHION! My Order:\n';let total=0;window.myCart.forEach((c,i)=>{text+=(i+1)+'. '+c.name+' - '+c.price+' UGX\n';total+=parseInt(c.price);});text+='Total: '+total+' UGX';window.open('https://wa.me/256762060658?text='+encodeURIComponent(text));}
+</script>
+</body>
+</html>
