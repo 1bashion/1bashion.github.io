@@ -54,7 +54,11 @@ text-align:center;padding:45px 15px 25px;
 .btn-order{background:#25D366;color:white}.btn-cart{background:#8b2fc9;color:white}.btn-close{background:#eee}
 footer{background:#000;color:white;text-align:center;padding:18px}
 footer a{color:#25D366;font-weight:bold;text-decoration:none}
-</style>
+</style>#cartBubble{position:fixed;bottom:20px;right:18px;z-index:9999;background:#8b2fc9;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 5px 20px #00000066;cursor:pointer}
+#cartCount{position:absolute;top:-4px;right:-4px;background:gold;color:black;font-size:13px;font-weight:bold;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white}
+#cartModal{display:none;position:fixed;inset:0;background:#000000aa;z-index:10000;align-items:flex-end;justify-content:center}
+#cartSheet{background:white;color:black;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px;max-height:80vh;overflow:auto}
+#cartSheet button{width:100%;padding:12px;border:none;border-radius:25px;font-weight:bold;margin-top:8px}
 </head>
 <body>
 
@@ -163,9 +167,21 @@ function backToCats(){['hair','earrings','shoes','bags','underwear','all'].forEa
 function openPop(name,price,img,desc){currentItem={name:name,price:price};document.getElementById('popName').innerText=name;document.getElementById('popPrice').innerText=price+' UGX';document.getElementById('popDesc').innerText=desc;document.getElementById('popImg').src=img;document.getElementById('popup').style.display='flex';}
 function closePop(){document.getElementById('popup').style.display='none';}
 function addFromPop(){window.myCart.push(currentItem);updateCartBox();closePop();alert(currentItem.name+' added!');}
-function updateCartBox(){let items=document.getElementById('cartItems');let total=0;if(window.myCart.length==0){items.innerHTML='<p>Your cart is empty</p>';}else{items.innerHTML=window.myCart.map((c,i)=>(i+1)+'. '+c.name+' - '+c.price+' UGX<br>').join('');window.myCart.forEach(c=>total+=parseInt(c.price));}document.getElementById('cartTotal').innerText=total;}
-function orderNow(){window.open('https://wa.me/256762060658?text='+encodeURIComponent('Hello BASHION! I want: '+currentItem.name+' - '+currentItem.price+' UGX'));}
+function updateCartBox(){let total=0;let list=document.getElementById('cartItems');let list2=document.getElementById('cartItems2');if(window.myCart.length==0){if(list)list.innerHTML='<p>Your cart is empty</p>';if(list2)list2.innerHTML='<p>Your cart is empty</p>';}else{let html=window.myCart.map((c,i)=>(i+1)+'. '+c.name+' - '+c.price+' UGX<br>').join('');if(list)list.innerHTML=html;if(list2)list2.innerHTML=html;window.myCart.forEach(c=>total+=parseInt(c.price));}document.getElementById('cartTotal').innerText=total;document.getElementById('cartTotal2').innerText=total;document.getElementById('cartCount').innerText=window.myCart.length;}
+function openCartModal(){document.getElementById('cartModal').style.display='flex';}
+function closeCartModal(){document.getElementById('cartModal').style.display='none';}nction orderNow(){window.open('https://wa.me/256762060658?text='+encodeURIComponent('Hello BASHION! I want: '+currentItem.name+' - '+currentItem.price+' UGX'));}
 function checkoutNew(){if(window.myCart.length==0){alert('Cart is empty!');return;}let text='Hello BASHION! My Order:\n';let total=0;window.myCart.forEach((c,i)=>{text+=(i+1)+'. '+c.name+' - '+c.price+' UGX\n';total+=parseInt(c.price);});text+='Total: '+total+' UGX';window.open('https://wa.me/256762060658?text='+encodeURIComponent(text));}
 </script>
+  <div id="cartBubble" onclick="openCartModal()">🛒<span id="cartCount">0</span></div>
+
+<div id="cartModal" onclick="if(event.target==this)closeCartModal()">
+<div id="cartSheet">
+<h2 style="text-align:center;margin:0">🛒 Your Cart</h2>
+<div id="cartItems2" style="margin:14px 0;line-height:1.8"><p>Your cart is empty</p></div>
+<h3 style="text-align:center">Total: <span id="cartTotal2">0</span> UGX</h3>
+<button style="background:#25D366;color:white" onclick="checkoutNew()">Checkout on WhatsApp 💬</button>
+<button style="background:#eee" onclick="closeCartModal()">Continue Shopping</button>
+</div>
+</div>
 </body>
 </html>
