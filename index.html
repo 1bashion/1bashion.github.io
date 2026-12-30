@@ -1,79 +1,9 @@
-<button <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BASHION</title>
-<style>
-body{margin:0;font-family:Arial;background:#f8e8ff;text-align:center}
-.hero{padding:50px 15px;background:#8b2fc9;color:white}
-.hero h1{font-size:50px;margin:0}
-.hero button{background:gold;border:none;padding:15px 30px;border-radius:30px;font-weight:bold;font-size:18px;margin-top:15px;cursor:pointer}
-#shopView{display:none;padding:15px}
-.card{background:white;border-radius:15px;padding:12px;margin:10px auto;max-width:340px;box-shadow:0 2px 10px #00000022}
-.card img{width:100%;border-radius:12px}
-.card button{background:#8b2fc9;color:white;border:none;padding:12px;width:100%;border-radius:25px;font-weight:bold;margin-top:8px;cursor:pointer}
-#cartBubble{position:fixed;bottom:20px;right:18px;z-index:9999;background:#8b2fc9;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 5px 20px #00000066}
-#cartCount{position:absolute;top:-4px;right:-4px;background:gold;color:black;font-size:13px;font-weight:bold;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white}
-#cartModal{display:none;position:fixed;inset:0;background:#000000aa;z-index:10000;align-items:flex-end;justify-content:center}
-#cartSheet{background:white;color:black;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px;max-height:80vh;overflow:auto;text-align:left}
-</style></head>
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BASHION</title>
+<style>body{margin:0;font-family:Arial;background:#f8e8ff;text-align:center}.hero{padding:60px 15px;background:#8b2fc9;color:white}.hero h1{font-size:50px;margin:0}.btn{display:inline-block;background:gold;color:black;padding:16px 32px;border-radius:30px;font-weight:bold;font-size:19px;text-decoration:none;margin-top:20px}</style></head>
 <body>
-
-<div id="homeView">
-<div class="hero">
-<h1>BASHION 👑</h1>
-<p>Beauty • Bags • Hair • Earrings</p>
-<p>Your Beauty Plug in Kampala 💖</p>
-<button onclick="showShop()">SHOP FOR HER -></button>
+<div class="hero"><h1>BASHION 👑</h1><p>Beauty • Bags • Hair • Earrings</p><p>Your Beauty Plug in Kampala 💖</p>
+<a class="btn" href="shop.html">SHOP FOR HER -></a>
 </div>
-<p style="padding:20px">Best prices in Kampala! Bags from 40,000 UGX<br>WhatsApp us anytime: +256 762060658</p>
-</div>
-
-<div id="shopView">
-<button onclick="showHome()" style="background:#eee;border:none;padding:10px 20px;border-radius:20px">← Back to Home</button>
-<h2>SHOP FOR HER 💖</h2>
-<p>Tap ADD TO CART — it will go in the purple bubble!</p>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600" alt="Bag">
-<h3>Luxury Bag</h3><p>40,000 UGX</p>
-<button onclick="addToCart('Luxury Bag',40000)">ADD TO CART 🛒</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600" alt="Earrings">
-<h3>Gold Earrings</h3><p>15,000 UGX</p>
-<button onclick="addToCart('Gold Earrings',15000)">ADD TO CART 🛒</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600" alt="Wig">
-<h3>Human Hair Wig</h3><p>120,000 UGX</p>
-<button onclick="addToCart('Human Hair Wig',120000)">ADD TO CART 🛒</button>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600" alt="Bag2">
-<h3>Mini Bag</h3><p>45,000 UGX</p>
-<button onclick="addToCart('Mini Bag',45000)">ADD TO CART 🛒</button>
-</div>
-</div>
-
-<div id="cartBubble" onclick="openCart()">🛒<span id="cartCount">0</span></div>
-<div id="cartModal" onclick="if(event.target==this)closeCart()"><div id="cartSheet">
-<h2 style="text-align:center">🛒 Your Cart</h2>
-<div id="cartItems"><p>Your cart is empty</p></div>
-<h3 style="text-align:center">Total: <span id="cartTotal">0</span> UGX</h3>
-<button onclick="checkout()" style="width:100%;padding:13px;background:#25D366;color:white;border:none;border-radius:25px;font-weight:bold">Checkout on WhatsApp 💬</button>
-<button onclick="closeCart()" style="width:100%;padding:12px;background:#eee;border:none;border-radius:25px;margin-top:8px">Continue Shopping</button>
-</div></div>
-
-<script>
-let myCart=[];
-function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';window.scrollTo(0,0);}
-function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';window.scrollTo(0,0);}
-function addToCart(name,price){myCart.push({name:name,price:price});updateCart();alert(name+' added to cart!');}
-function updateCart(){let total=0;let html='';myCart.forEach((c,i)=>{html+=(i+1)+'. '+c.name+' - '+c.price+' UGX<br>';total+=c.price;});if(myCart.length==0)html='<p>Your cart is empty</p>';document.getElementById('cartItems').innerHTML=html;document.getElementById('cartTotal').innerText=total;document.getElementById('cartCount').innerText=myCart.length;}
-function openCart(){document.getElementById('cartModal').style.display='flex';}
-function closeCart(){document.getElementById('cartModal').style.display='none';}
-function checkout(){if(myCart.length==0){alert('Cart is empty!');return;}let msg='Hello BASHION! I want to order:%0A';myCart.forEach(c=>{msg+='- '+c.name+' - '+c.price+' UGX%0A';});msg+='Total: '+document.getElementById('cartTotal').innerText+' UGX';window.open('https://wa.me/256762060658?text='+msg,'_blank');}
-</script>
-</body></html>" style="background:#8b2fc9;color:white;border:none;padding:15px 25px;border-radius:30px;font-weight:bold;font-size:18px;cursor:pointer">SHOP FOR HER -></button>
+<p style="padding:20px">Best prices! Bags from 40,000 UGX<br>WhatsApp: +256 762060658</p>
+</body></html>
