@@ -54,6 +54,10 @@ text-align:center;padding:45px 15px 25px;
 .btn-order{background:#25D366;color:white}.btn-cart{background:#8b2fc9;color:white}.btn-close{background:#eee}
 footer{background:#000;color:white;text-align:center;padding:18px}
 footer a{color:#25D366;font-weight:bold;text-decoration:none}
+  #cartBubble{display:none;position:fixed;bottom:20px;right:18px;z-index:9999;background:#8b2fc9;color:white;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 5px 20px #00000066}
+#cartCount{position:absolute;top:-4px;right:-4px;background:gold;color:black;font-size:13px;font-weight:bold;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white}
+#bubbleModal{display:none;position:fixed;inset:0;background:#000000aa;z-index:10000;align-items:flex-end;justify-content:center}
+#bubbleSheet{background:white;color:black;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px;max-height:80vh;overflow:auto;text-align:left}
 </style>
 </head>
 <body>
@@ -156,16 +160,26 @@ footer a{color:#25D366;font-weight:bold;text-decoration:none}
 <script>
 window.myCart=[];
 let currentItem={};
-function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';backToCats();}
-function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';}
+  function showShop(){document.getElementById('homeView').style.display='none';document.getElementById('shopView').style.display='block';document.getElementById('cartBubble').style.display='flex';backToCats();}
+function showHome(){document.getElementById('shopView').style.display='none';document.getElementById('homeView').style.display='block';document.getElementById('cartBubble').style.display='none';}
+function openBubble(){document.getElementById('bubbleModal').style.display='flex';}
+function closeBubble(){document.getElementById('bubbleModal').style.display='none';}
 function openCat(name){document.getElementById('catPage').style.display='none';['hair','earrings','shoes','bags','underwear','all'].forEach(id=>{document.getElementById('cat-'+id).style.display='none'});document.getElementById('cat-'+name).style.display='block';window.scrollTo(0,0);}
 function backToCats(){['hair','earrings','shoes','bags','underwear','all'].forEach(id=>{document.getElementById('cat-'+id).style.display='none'});document.getElementById('catPage').style.display='block';}
 function openPop(name,price,img,desc){currentItem={name:name,price:price};document.getElementById('popName').innerText=name;document.getElementById('popPrice').innerText=price+' UGX';document.getElementById('popDesc').innerText=desc;document.getElementById('popImg').src=img;document.getElementById('popup').style.display='flex';}
 function closePop(){document.getElementById('popup').style.display='none';}
 function addFromPop(){window.myCart.push(currentItem);updateCartBox();closePop();alert(currentItem.name+' added!');}
-function updateCartBox(){let items=document.getElementById('cartItems');let total=0;if(window.myCart.length==0){items.innerHTML='<p>Your cart is empty</p>';}else{items.innerHTML=window.myCart.map((c,i)=>(i+1)+'. '+c.name+' - '+c.price+' UGX<br>').join('');window.myCart.forEach(c=>total+=parseInt(c.price));}document.getElementById('cartTotal').innerText=total;}
+function updateCartBox(){let items=document.getElementById('cartItems');let total=0;if(window.myCart.length==0){items.innerHTML='<p>Your cart is empty</p>';document.getElementById('bubbleItems').innerHTML='<p>Your cart is empty</p>';}else{let h=window.myCart.map((c,i)=>(i+1)+'. '+c.name+' - '+c.price+' UGX<br>').join('');items.innerHTML=h;document.getElementById('bubbleItems').innerHTML=h;window.myCart.forEach(c=>total+=parseInt(c.price));}document.getElementById('cartTotal').innerText=total;document.getElementById('bubbleTotal').innerText=total;document.getElementById('cartCount').innerText=window.myCart.length;}
 function orderNow(){window.open('https://wa.me/256762060658?text='+encodeURIComponent('Hello BASHION! I want: '+currentItem.name+' - '+currentItem.price+' UGX'));}
 function checkoutNew(){if(window.myCart.length==0){alert('Cart is empty!');return;}let text='Hello BASHION! My Order:\n';let total=0;window.myCart.forEach((c,i)=>{text+=(i+1)+'. '+c.name+' - '+c.price+' UGX\n';total+=parseInt(c.price);});text+='Total: '+total+' UGX';window.open('https://wa.me/256762060658?text='+encodeURIComponent(text));}
 </script>
+  <div id="cartBubble" onclick="openBubble()">🛒<span id="cartCount">0</span></div>
+<div id="bubbleModal" onclick="if(event.target==this)closeBubble()"><div id="bubbleSheet">
+<h2 style="text-align:center;margin:0">🛒 Your Cart</h2>
+<div id="bubbleItems" style="margin:14px 0;line-height:1.8"><p>Your cart is empty</p></div>
+<h3 style="text-align:center">Total: <span id="bubbleTotal">0</span> UGX</h3>
+<button onclick="checkoutNew()" style="width:100%;padding:13px;background:#25D366;color:white;border:none;border-radius:25px;font-weight:bold">Checkout on WhatsApp 💬</button>
+<button onclick="closeBubble()" style="width:100%;padding:12px;background:#eee;border:none;border-radius:25px;margin-top:8px">Continue Shopping</button>
+</div></div>
 </body>
 </html>
